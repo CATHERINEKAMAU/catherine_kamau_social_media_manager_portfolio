@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catherine Kamau — Social Media Portfolio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+
+<style>
+/* ─────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────── */
+:root {
+  /* Solform brand palette (from case study PDF) */
+  --sf-forest:  #1D9E75;
+  --sf-sage:    #9FE1CB;
+  --sf-sunrise: #EF9F27;
+  --sf-sand:    #FAC775;
+  --sf-linen:   #F1EFE8;
+  --sf-bark:    #2C2C2A;
+
+  /* Maestroville brand */
+  --mv-blue:   #2a2f95;
+  --mv-orange: #f38022;
+
+  /* Court Crystals */
+  --cc-navy:   #1B2A6B;
+
+  /* Site neutrals */
+  --cream:  #F7F3EE;
+  --linen:  #EDE8E0;
+  --parch:  #E2D9CA;
+  --ink:    #1A1510;
+  --ink2:   #3D3530;
+  --ink3:   #7A6E65;
+
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --disp:  'Playfair Display', Georgia, serif;
+  --sans:  'DM Sans', system-ui, sans-serif;
+  --pad: clamp(64px, 9vw, 120px);
+  --gut: clamp(20px, 5vw, 80px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.7; overflow-x: hidden; }
+
+/* grain overlay */
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: .4;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+h1,h2,h3,h4 { font-family: var(--disp); font-weight: 700; line-height: 1.05; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 var(--gut); }
+
+/* reveal */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s ease; }
+.rv.in { opacity: 1; transform: none; }
+.d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px var(--gut);
+  background: rgba(247,243,238,.94); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--parch); transition: padding .3s;
+}
+nav.scrolled { padding: 12px var(--gut); }
+.nav-logo { font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: .05em; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.nav-logo img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+.nav-links { display: flex; gap: 26px; list-style: none; }
+.nav-links a { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta { background: var(--ink) !important; color: var(--cream) !important; padding: 9px 22px; border-radius: 100px; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 0; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--ink); transition: all .3s; }
+.mobile-nav { display: none; position: fixed; inset: 0; background: var(--cream); z-index: 850; padding: 120px var(--gut) 60px; flex-direction: column; gap: 24px; overflow-y: auto; }
+.mobile-nav.open { display: flex; }
+.mobile-nav a { font-family: var(--disp); font-size: clamp(24px,5vw,40px); font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--parch); padding-bottom: 18px; }
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+#hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); overflow: hidden; }
+.hero-left { display: flex; flex-direction: column; justify-content: flex-end; padding: 140px var(--gut) 80px; position: relative; z-index: 2; }
+.hero-eyebrow { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--sf-sand); margin-bottom: 28px; }
+.hero-title { font-size: clamp(50px,9vw,108px); font-weight: 900; line-height: .9; color: var(--cream); margin-bottom: 36px; }
+.hero-title em { font-style: italic; color: var(--sf-sand); display: block; }
+.hero-roles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 52px; }
+.hero-role { padding: 7px 18px; border: 1px solid rgba(247,243,238,.18); border-radius: 100px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(247,243,238,.55); }
+.hero-scroll { display: flex; align-items: center; gap: 14px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink3); }
+.hero-line { width: 56px; height: 1px; background: var(--ink3); animation: hline 2.2s ease-in-out infinite alternate; }
+@keyframes hline { from{width:36px} to{width:76px} }
+.hero-right { position: relative; overflow: hidden; }
+.hero-photo-wrap { position: absolute; inset: 0; background: #111; }
+.hero-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: .72; mix-blend-mode: luminosity; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, var(--ink) 0%, transparent 55%); }
+.hero-year { position: absolute; top: 140px; right: 36px; font-family: var(--serif); font-size: 200px; font-weight: 300; color: rgba(247,243,238,.03); line-height: 1; user-select: none; }
+.hero-badge { position: absolute; bottom: 48px; right: 48px; width: 110px; height: 110px; border: 1px solid rgba(247,243,238,.14); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; }
+.hero-badge span { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--sf-sand); line-height: 1.8; }
+
+/* ══════════════════════════════════════════
+   MARQUEE
+══════════════════════════════════════════ */
+.marquee { background: var(--sf-forest); padding: 13px 0; overflow: hidden; white-space: nowrap; }
+.marquee-inner { display: inline-block; animation: mq 22s linear infinite; }
+.marquee-inner span { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--cream); padding: 0 44px; }
+.marquee-inner span::before { content: '✦'; margin-right: 44px; opacity: .55; }
+@keyframes mq { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ══════════════════════════════════════════
+   ABOUT
+══════════════════════════════════════════ */
+#about { padding: var(--pad) 0; background: var(--cream); overflow: hidden; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-left { position: relative; }
+.about-bg-num { position: absolute; top: -48px; left: -24px; font-family: var(--serif); font-size: clamp(120px,20vw,230px); font-weight: 300; color: var(--parch); line-height: 1; user-select: none; }
+.about-content { position: relative; z-index: 1; }
+.about-hello { font-size: clamp(50px,8vw,88px); font-weight: 900; line-height: .92; margin-bottom: 32px; }
+.about-hello em { font-style: italic; color: var(--sf-forest); display: block; }
+.about-bio { font-size: 15px; line-height: 1.85; color: var(--ink2); margin-bottom: 18px; max-width: 440px; }
+.about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.about-tag { padding: 6px 18px; border: 1px solid var(--ink); border-radius: 100px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.about-right { position: relative; }
+.photo-wrap { position: relative; display: inline-block; width: 100%; max-width: 420px; }
+.photo-frame { aspect-ratio: 3/4; background: var(--linen); border-radius: 4px; overflow: hidden; }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.about-accent { position: absolute; bottom: -18px; right: -18px; width: 100px; height: 100px; background: var(--sf-forest); border-radius: 4px; z-index: -1; }
+.about-stat { position: absolute; top: 36px; right: -36px; background: var(--ink); color: var(--cream); padding: 18px 22px; border-radius: 4px; }
+.about-stat .n { font-family: var(--disp); font-size: 34px; font-weight: 700; display: block; }
+.about-stat .l { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+
+/* ══════════════════════════════════════════
+   OVERVIEW
+══════════════════════════════════════════ */
+#overview { padding: var(--pad) 0; background: var(--ink); color: var(--cream); }
+.ov-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 72px; flex-wrap: wrap; }
+.ov-title { font-size: clamp(44px,7vw,82px); font-weight: 700; line-height: 1; }
+.ov-title em { font-style: italic; color: var(--sf-sand); }
+.ov-desc { max-width: 360px; font-size: 14px; line-height: 1.8; color: rgba(247,243,238,.48); }
+.ov-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,.06); }
+.ov-card { background: var(--ink); padding: 44px 36px; border: 1px solid rgba(255,255,255,.05); transition: background .3s; cursor: default; }
+.ov-card:hover { background: rgba(255,255,255,.035); }
+.ov-num { font-family: var(--serif); font-size: 52px; font-weight: 300; color: var(--sf-sand); opacity: .32; display: block; margin-bottom: 12px; line-height: 1; }
+.ov-card-title { font-family: var(--disp); font-size: 22px; font-weight: 700; color: var(--cream); margin-bottom: 14px; }
+.ov-card-text { font-size: 13px; line-height: 1.7; color: rgba(247,243,238,.48); }
+.brand-chips { margin-top: 60px; display: flex; gap: 14px; flex-wrap: wrap; }
+.bc { padding: 10px 22px; border: 1px solid rgba(255,255,255,.12); border-radius: 100px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--cream); }
+.bc-s { border-color: var(--sf-forest); color: var(--sf-forest); }
+.bc-m { border-color: var(--mv-orange); color: var(--mv-orange); }
+.bc-c { border-color: var(--cc-navy); color: #7B9EFF; }
+
+/* ══════════════════════════════════════════
+   CASE STUDY SHARED
+══════════════════════════════════════════ */
+.cs-cover { min-height: 82vh; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+.cs-left { display: flex; flex-direction: column; justify-content: center; padding: var(--pad) var(--gut); position: relative; z-index: 2; }
+.cs-eyebrow { font-size: 10px; letter-spacing: .26em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+.cs-eyebrow::before { content: ''; width: 40px; height: 1px; background: currentColor; flex-shrink: 0; }
+.cs-name { font-size: clamp(56px,10vw,108px); font-weight: 900; line-height: .88; margin-bottom: 30px; }
+.cs-tagline { font-family: var(--serif); font-size: 19px; font-style: italic; line-height: 1.55; max-width: 380px; margin-bottom: 40px; }
+.cs-meta { display: flex; gap: 36px; flex-wrap: wrap; }
+.cs-meta-lbl { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; opacity: .42; margin-bottom: 3px; }
+.cs-meta-val { font-size: 14px; font-weight: 500; }
+.cs-right { display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.cs-right-img { width: 100%; height: 100%; object-fit: cover; }
+
+/* section blocks */
+.cs-sec { padding: var(--pad) 0; }
+.sep   { width:100%; height:1px; background: var(--parch); }
+.sep-d { width:100%; height:1px; background: rgba(255,255,255,.07); }
+.cs-sec-hd { display: flex; align-items: flex-start; gap: 48px; margin-bottom: 56px; }
+.cs-sec-num   { font-family: var(--serif); font-size: 72px; font-weight: 300; line-height: 1; color: var(--parch); flex-shrink: 0; }
+.cs-sec-num-d { color: rgba(255,255,255,.08); }
+.cs-sec-eye   { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink3); margin-bottom: 6px; }
+.cs-sec-eye-d { color: rgba(247,243,238,.38); }
+.cs-sec-title   { font-size: clamp(26px,4vw,44px); font-weight: 700; margin-bottom: 14px; }
+.cs-sec-desc    { font-size: 15px; line-height: 1.82; color: var(--ink2); max-width: 560px; }
+.cs-sec-desc-d  { color: rgba(247,243,238,.58); }
+
+.g3  { display: grid; grid-template-columns: repeat(3,1fr); gap: 36px; }
+.g2  { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.g-id { display: grid; grid-template-columns: auto 1fr 1fr; gap: 36px; }
+
+.ipill { display: inline-block; padding: 5px 16px; border-radius: 100px; font-size: 11px; font-weight: 500; letter-spacing: .11em; text-transform: uppercase; margin-bottom: 14px; }
+.ip-sf  { background: rgba(29,158,117,.14); color: var(--sf-forest); }
+.ip-sw  { background: rgba(239,159,39,.14); color: #c07a00; }
+.ip-sr  { background: rgba(44,44,42,.08);  color: var(--sf-bark); }
+.ip-m   { background: rgba(243,128,34,.14); color: var(--mv-orange); }
+.ip-mb  { background: rgba(42,47,149,.12);  color: var(--mv-blue); }
+.ip-c   { background: rgba(27,42,107,.1);   color: var(--cc-navy); }
+.ip-cl  { background: rgba(27,42,107,.07);  color: #3a5abf; }
+
+.vb { padding: 18px 20px; border-left: 3px solid; border-radius: 0 4px 4px 0; margin-bottom: 12px; }
+.vb-title { font-size: 13px; font-weight: 600; display: block; margin-bottom: 5px; }
+.vb-text  { font-size: 13px; line-height: 1.65; }
+
+.swatches { display: flex; flex-direction: column; gap: 10px; }
+.swatch-row { display: flex; align-items: center; gap: 14px; }
+.sw { width: 44px; height: 44px; border-radius: 4px; flex-shrink: 0; }
+.sw-name { font-size: 12px; font-weight: 500; }
+.sw-hex   { font-size: 11px; color: var(--ink3); }
+.sw-hex-d { font-size: 11px; color: rgba(247,243,238,.38); }
+
+.type-sample { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--parch); }
+.type-sample:last-child { border-bottom:none; margin-bottom:0; }
+.type-lbl { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink3); margin-bottom: 7px; }
+
+/* ── CONTENT PILLARS ── */
+.pillars { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; }
+.pillar { padding: 28px 20px; border-radius: 6px; position: relative; overflow: hidden; transition: transform .2s; }
+.pillar:hover { transform: translateY(-3px); }
+.pillar::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:currentColor; }
+.pillar-icon-wrap { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; background: currentColor; opacity: .15; position: absolute; }
+.pillar-svg { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.pillar-name { font-family: var(--disp); font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.pillar-pct  { font-size: 24px; font-weight: 700; display: block; margin-bottom: 6px; font-family: var(--disp); }
+.pillar-desc { font-size: 12px; line-height: 1.6; }
+
+/* Solform pillar colours */
+.psf1 { background:rgba(29,158,117,.1);  color:var(--sf-forest); }
+.psf1 .pillar-desc { color:var(--ink2); }
+.psf2 { background:rgba(239,159,39,.1);  color:#c07a00; }
+.psf2 .pillar-desc { color:var(--ink2); }
+.psf3 { background:rgba(159,225,203,.2); color:#0d7a5a; }
+.psf3 .pillar-desc { color:var(--ink2); }
+.psf4 { background:rgba(250,199,117,.15);color:#a06a00; }
+.psf4 .pillar-desc { color:var(--ink2); }
+.psf5 { background:rgba(44,44,42,.06);   color:var(--sf-bark); }
+.psf5 .pillar-desc { color:var(--ink3); }
+
+/* Maestro pillars */
+.pm1 { background:rgba(243,128,34,.1);   color:var(--mv-orange); }
+.pm1 .pillar-desc { color:rgba(247,243,238,.55); }
+.pm2 { background:rgba(42,47,149,.1);    color:#7B8FFF; }
+.pm2 .pillar-desc { color:rgba(247,243,238,.5); }
+.pm3 { background:rgba(243,128,34,.07);  color:var(--mv-orange); }
+.pm3 .pillar-desc { color:rgba(247,243,238,.55); }
+
+/* Court Crystal pillars */
+.pc1 { background:rgba(27,42,107,.09); color:var(--cc-navy); } .pc1 .pillar-desc{color:var(--ink2)}
+.pc2 { background:rgba(27,42,107,.06); color:#3a5abf; }        .pc2 .pillar-desc{color:var(--ink2)}
+.pc3 { background:rgba(27,42,107,.08); color:var(--cc-navy); } .pc3 .pillar-desc{color:var(--ink2)}
+.pc4 { background:rgba(27,42,107,.05); color:#3a5abf; }        .pc4 .pillar-desc{color:var(--ink2)}
+
+/* ── CALENDAR ── */
+.cal { display: grid; grid-template-columns: repeat(7,1fr); gap: 3px; background: var(--linen); padding: 3px; border-radius: 4px; }
+.cal-hd { background: var(--sf-bark); color: var(--cream); padding: 10px 6px; text-align: center; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; border-radius: 2px; }
+.cal-cell { background:#fff; padding:9px 7px; min-height:80px; border-radius:2px; }
+.cal-day  { font-size:11px; font-weight:600; color:var(--ink3); margin-bottom:5px; }
+.cp { font-size:9px; line-height:1.4; padding:2px 5px; border-radius:2px; margin-bottom:2px; }
+.cp-v{background:rgba(29,158,117,.18);color:#0d7a5a}
+.cp-r{background:rgba(239,159,39,.18);color:#9a5c00}
+.cp-e{background:rgba(159,225,203,.3);color:#0d6a4a}
+.cp-c{background:rgba(250,199,117,.25);color:#8a5000}
+.cp-b{background:rgba(44,44,42,.1);color:var(--sf-bark)}
+.cal-empty{background:transparent}
+
+/* ── SHOWCASE ── */
+.showcase { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.sh-item { border-radius: 6px; overflow: hidden; position: relative; background: var(--linen); aspect-ratio: 1; }
+.sh-item img { width:100%; height:100%; object-fit:cover; transition:transform .4s ease; display:block; }
+.sh-item:hover img { transform:scale(1.04); }
+.sh-overlay { position:absolute; bottom:0; left:0; right:0; padding:44px 14px 14px; background:linear-gradient(to top,rgba(26,21,16,.85),transparent); color:var(--cream); font-size:11px; letter-spacing:.08em; text-transform:uppercase; transform:translateY(100%); transition:transform .32s ease; }
+.sh-item:hover .sh-overlay { transform:translateY(0); }
+
+/* ── SOLFORM INLINE LOGO ── */
+.sf-logo-block {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+  background: linear-gradient(145deg, var(--sf-linen), #e8f5f0);
+  padding: 40px;
+}
+.sf-logo-text { font-family: var(--disp); font-size: 64px; font-weight: 900; color: var(--sf-forest); line-height: 1; letter-spacing: -.02em; }
+.sf-logo-sub  { font-family: var(--sans); font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--sf-bark); opacity: .6; margin-top: 10px; }
+.sf-logo-line { width: 48px; height: 3px; background: var(--sf-sunrise); border-radius: 2px; margin: 12px 0; }
+
+/* ── CAPTION CARDS ── */
+.caption-cards { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+.caption-card { border: 1px solid var(--parch); border-radius: 6px; padding: 28px; background: #fff; }
+.caption-tag  { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; display: block; margin-bottom: 12px; }
+.caption-title { font-family: var(--disp); font-size: 17px; font-weight: 700; margin-bottom: 12px; color: var(--ink); }
+.caption-body  { font-size: 13px; line-height: 1.72; color: var(--ink2); }
+.caption-note  { font-size: 11px; font-style: italic; color: var(--ink3); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--parch); }
+
+/* Manifesto block */
+.manifesto {
+  background: var(--sf-bark); color: var(--cream);
+  border-radius: 6px; padding: 56px; position: relative; overflow: hidden;
+}
+.manifesto::before {
+  content: '"'; font-family: var(--serif); font-size: 240px; font-weight: 700;
+  color: rgba(255,255,255,.05); position: absolute; top: -40px; left: 24px; line-height: 1;
+}
+.manifesto-text { font-family: var(--serif); font-size: clamp(16px,2vw,22px); line-height: 1.8; position: relative; z-index: 1; }
+.manifesto-sign { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--sf-sand); margin-top: 32px; display: block; }
+
+/* ── TOOLS — real logos ── */
+.tools-section { margin-top: 64px; }
+.tools-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 16px; margin-top: 24px; }
+.tool-card {
+  background: #fff; border: 1px solid var(--parch); border-radius: 10px;
+  padding: 20px 14px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  transition: all .22s; cursor: default;
+}
+.tool-card:hover { border-color: var(--sf-forest); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.tool-logo { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+.tool-logo svg { width: 100%; height: 100%; }
+.tool-logo img { width: 100%; height: 100%; object-fit: contain; }
+.tool-name { font-size: 11px; font-weight: 500; text-align: center; color: var(--ink2); letter-spacing: .02em; }
+
+/* ── ARTICLE CARD ── */
+.article-card { border: 1px solid var(--parch); border-radius: 6px; overflow: hidden; transition: border-color .25s, transform .25s; background: #fff; }
+.article-card:hover { border-color: var(--sf-forest); transform: translateY(-3px); }
+.article-thumb { aspect-ratio: 16/9; overflow: hidden; background: var(--linen); }
+.article-thumb img { width:100%; height:100%; object-fit:cover; }
+.article-body { padding: 22px; }
+.article-tag   { font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--sf-forest); margin-bottom:8px; display:block; }
+.article-title { font-family:var(--disp); font-size:17px; font-weight:700; margin-bottom:10px; line-height:1.25; color:var(--ink); }
+.article-desc  { font-size:13px; line-height:1.65; color:var(--ink2); }
+.article-card.dark { background:rgba(255,255,255,.04); border-color:rgba(243,128,34,.13); }
+.article-card.dark:hover { border-color:var(--mv-orange); }
+.article-card.dark .article-tag   { color:var(--mv-orange); }
+.article-card.dark .article-title { color:var(--cream); }
+.article-card.dark .article-desc  { color:rgba(247,243,238,.5); }
+
+/* ══════════════════════════════════════════
+   SKILLS
+══════════════════════════════════════════ */
+#skills { padding: var(--pad) 0; background: var(--linen); }
+.skills-title { font-size: clamp(52px,9vw,96px); font-weight: 900; line-height: .9; margin-bottom: 18px; }
+.skills-title em { font-style: italic; color: var(--sf-forest); }
+.skills-sub { font-size: 15px; line-height: 1.8; color: var(--ink2); max-width: 520px; }
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 72px; }
+.skill-cat-lbl { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink3); padding-bottom: 12px; border-bottom: 1px solid var(--parch); margin-bottom: 24px; }
+.skill-item { margin-bottom: 20px; }
+.skill-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+.skill-n  { font-size: 14px; font-weight: 500; }
+.skill-lv { font-size: 11px; color: var(--ink3); }
+.skill-bar  { height: 2.5px; background: var(--parch); border-radius: 2px; overflow: hidden; }
+.sf-bar { height:100%; border-radius:2px; width:0; transition: width 1.3s ease; }
+.f-s{background:var(--sf-forest)} .f-r{background:var(--sf-sunrise)} .f-w{background:var(--sf-sand)}
+
+/* ══════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════ */
+#contact { padding: var(--pad) 0; background: var(--ink); color: var(--cream); position: relative; overflow: hidden; }
+.contact-bg-word { position: absolute; bottom: -80px; right: -50px; font-family: var(--disp); font-size: 280px; font-weight: 900; color: rgba(255,255,255,.022); user-select: none; line-height: 1; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; position: relative; z-index: 2; }
+.contact-eye { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--sf-sand); margin-bottom: 24px; }
+.contact-title { font-size: clamp(44px,7vw,80px); font-weight: 900; line-height: .9; margin-bottom: 32px; }
+.contact-title em { font-style: italic; color: var(--sf-sand); }
+.contact-bio { font-size: 15px; line-height: 1.82; color: rgba(247,243,238,.52); max-width: 400px; margin-bottom: 48px; }
+.c-links { display: flex; flex-direction: column; gap: 12px; }
+.c-link { display: flex; align-items: center; gap: 16px; color: var(--cream); text-decoration: none; padding: 14px 20px; border: 1px solid rgba(255,255,255,.08); border-radius: 4px; transition: all .22s; }
+.c-link:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.2); }
+.c-link-icon { font-size: 19px; flex-shrink: 0; }
+.c-lbl { font-size: 9.5px; letter-spacing: .15em; text-transform: uppercase; color: rgba(247,243,238,.36); margin-bottom: 1px; }
+.c-val { font-size: 14px; }
+/* Netlify form */
+form[name="contact"] { display: flex; flex-direction: column; gap: 18px; }
+.fl { display:block; font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:rgba(247,243,238,.42); margin-bottom:7px; }
+.fi,.fta { width:100%; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:4px; padding:13px 17px; color:var(--cream); font-family:var(--sans); font-size:14px; outline:none; transition:border-color .22s; }
+.fi:focus,.fta:focus { border-color:var(--sf-sand); }
+.fta { min-height:128px; resize:vertical; }
+.fbtn { display:inline-flex; align-items:center; gap:10px; background:var(--sf-forest); color:var(--cream); border:none; padding:16px 36px; border-radius:100px; font-family:var(--sans); font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:background .22s, transform .22s; align-self:flex-start; }
+.fbtn:hover { background:#159060; transform:translateY(-2px); }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer { padding: 36px 0; background: #100D0A; color: rgba(247,243,238,.28); }
+.foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.foot-logo { font-family: var(--serif); font-size: 19px; font-weight: 600; color: rgba(247,243,238,.52); }
+.foot-copy { font-size: 12px; }
+.foot-nav { display: flex; gap: 22px; }
+.foot-nav a { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(247,243,238,.28); text-decoration: none; transition: color .22s; }
+.foot-nav a:hover { color: rgba(247,243,238,.65); }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:1024px) {
+  .pillars { grid-template-columns: repeat(3,1fr); }
+  .tools-grid { grid-template-columns: repeat(4,1fr); }
+  .caption-cards { grid-template-columns: 1fr; }
+}
+@media(max-width:960px) {
+  #hero{grid-template-columns:1fr} .hero-right{display:none} .hero-left{padding-top:130px}
+  .about-grid{grid-template-columns:1fr;gap:48px} .about-right{order:-1}
+  .photo-frame{max-width:100%;aspect-ratio:4/5} .about-stat{display:none}
+  .cs-cover{grid-template-columns:1fr;min-height:auto} .cs-right{min-height:300px}
+  .ov-grid{grid-template-columns:1fr} .ov-header{flex-direction:column}
+  .g3{grid-template-columns:1fr} .g2{grid-template-columns:1fr} .g-id{grid-template-columns:1fr}
+  .pillars{grid-template-columns:repeat(2,1fr)}
+  .showcase{grid-template-columns:repeat(2,1fr)}
+  .skills-grid{grid-template-columns:1fr} .contact-grid{grid-template-columns:1fr}
+  .nav-links{display:none} .hamburger{display:flex}
+  .cs-sec-hd{flex-direction:column;gap:16px} .cs-meta{flex-wrap:wrap;gap:20px}
+  .cal{grid-template-columns:repeat(4,1fr)} .cal-cell:nth-child(n+17){display:none}
+  .tools-grid{grid-template-columns:repeat(3,1fr)}
+  .manifesto{padding:36px}
+}
+@media(max-width:600px) {
+  .pillars{grid-template-columns:1fr} .showcase{grid-template-columns:1fr}
+  .tools-grid{grid-template-columns:repeat(2,1fr)}
+  .brand-chips{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/kate%20logo.jpg" alt="CK" onerror="this.style.display='none'">
+    CK.
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#solform">Solform</a></li>
+    <li><a href="#maestroville">Maestroville</a></li>
+    <li><a href="#court-crystals">Court Crystals</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#solform" onclick="closeMobile()">Solform</a>
+  <a href="#maestroville" onclick="closeMobile()">Maestroville</a>
+  <a href="#court-crystals" onclick="closeMobile()">Court Crystals</a>
+  <a href="#skills" onclick="closeMobile()">Skills Lab</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow rv">Social Media Portfolio · 2026</p>
+    <h1 class="hero-title rv d1">Content<br><em>Meets</em><br>Strategy.</h1>
+    <div class="hero-roles rv d2">
+      <span class="hero-role">Social Media Manager</span>
+      <span class="hero-role">Content Strategist</span>
+      <span class="hero-role">Digital Marketer</span>
+    </div>
+    <div class="hero-scroll rv d3"><div class="hero-line"></div><span>Scroll to explore</span></div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/kate%20image.jpeg" alt="Catherine Kamau">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-year">26</div>
+    <div class="hero-badge"><span>Catherine<br>Kamau<br>· · ·<br>Nairobi</span></div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <span>Content Strategy</span><span>Brand Identity</span><span>Social Media Management</span>
+    <span>Graphic Design</span><span>Email Marketing</span><span>SEO &amp; Paid Ads</span>
+    <span>Data Analytics</span><span>Copywriting</span>
+    <span>Content Strategy</span><span>Brand Identity</span><span>Social Media Management</span>
+    <span>Graphic Design</span><span>Email Marketing</span><span>SEO &amp; Paid Ads</span>
+    <span>Data Analytics</span><span>Copywriting</span>
+  </div>
+</div>
+
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="about-bg-num">01</div>
+        <div class="about-content">
+          <h2 class="about-hello rv">Hello,<br><em>I'm Catherine.</em></h2>
+          <p class="about-bio rv d1">I'm a Nairobi-based Content Strategist, Social Media Manager, and Digital Marketer. My work sits at the intersection of creativity and analytics — building brands that connect, convert, and grow.</p>
+          <p class="about-bio rv d2">With experience spanning real estate, fintech, insurance, fitness, and sports, I bring brands to life through intentional content, cohesive design, and strategy that moves the needle.</p>
+          <div class="about-tags rv d3">
+            <span class="about-tag">BBIT · JKUAT</span>
+            <span class="about-tag">Nairobi, Kenya</span>
+            <span class="about-tag">Available for work</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-right rv d2">
+        <div class="photo-wrap">
+          <div class="photo-frame">
+            <img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/WhatsApp%20Image%202026-03-24%20at%2021.31.50.jpeg" alt="Catherine Kamau" style="object-position:top">
+          </div>
+          <div class="about-accent"></div>
+          <div class="about-stat"><span class="n">3+</span><span class="l">Brands Built</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ OVERVIEW ═══ -->
+<section id="overview">
+  <div class="container">
+    <div class="ov-header rv">
+      <h2 class="ov-title">What's<br><em>Inside.</em></h2>
+      <p class="ov-desc">Three brand case studies. Strategy, design, and content — from identity to execution.</p>
+    </div>
+    <div class="ov-grid">
+      <div class="ov-card rv"><span class="ov-num">01</span><h3 class="ov-card-title">Solform</h3><p class="ov-card-text">A spec work brand created for showcase — full brand identity, 5-pillar content strategy, 30-day editorial calendar, sample captions, and a brand manifesto.</p></div>
+      <div class="ov-card rv d1"><span class="ov-num">02</span><h3 class="ov-card-title">Maestroville Estates</h3><p class="ov-card-text">Real Nairobi client — brand strategy, buyer personas, editorial social graphics, and a published article on the Nairobi property market.</p></div>
+      <div class="ov-card rv d2"><span class="ov-num">03</span><h3 class="ov-card-title">Court Crystals</h3><p class="ov-card-text">Real Nairobi netball club — visual identity, match-day graphics, Women's Day specials, and community social content. All graphics designed by Catherine.</p></div>
+    </div>
+    <div class="brand-chips rv">
+      <span class="bc bc-s">Fitness &amp; Wellness</span>
+      <span class="bc bc-m">Real Estate</span>
+      <span class="bc bc-c">Sports &amp; Community</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CASE STUDY 01 — SOLFORM
+═══════════════════════════════════════════ -->
+<section id="solform" style="background:var(--cream)">
+
+  <!-- Cover with typographic logo -->
+  <div class="cs-cover">
+    <div class="cs-left" style="background:var(--cream)">
+      <span class="cs-eyebrow" style="color:var(--sf-forest)">Case Study 01 · Spec Work</span>
+      <h2 class="cs-name rv" style="color:var(--sf-bark)">Sol<br>form</h2>
+      <p class="cs-tagline rv d1" style="color:var(--ink2)">"Move with purpose. Grow with people. A community-first wellness brand built from scratch."</p>
+      <div class="cs-meta rv d2">
+        <div><div class="cs-meta-lbl">Type</div><div class="cs-meta-val">Spec / Showcase Brand</div></div>
+        <div><div class="cs-meta-lbl">Industry</div><div class="cs-meta-val">Fitness &amp; Wellness</div></div>
+        <div><div class="cs-meta-lbl">Platforms</div><div class="cs-meta-val">Instagram + TikTok</div></div>
+      </div>
+    </div>
+    <!-- Typographic logo panel -->
+    <div class="cs-right">
+      <div class="sf-logo-block">
+        <div class="sf-logo-text">Solform</div>
+        <div class="sf-logo-line"></div>
+        <div class="sf-logo-sub">Move with purpose · Grow with people</div>
+        <!-- decorative circles -->
+        <div style="position:absolute;width:280px;height:280px;border-radius:50%;border:2px solid var(--sf-sage);opacity:.3;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+        <div style="position:absolute;width:180px;height:180px;border-radius:50%;background:var(--sf-forest);opacity:.06;top:20%;right:12%"></div>
+        <div style="position:absolute;width:80px;height:80px;border-radius:50%;background:var(--sf-sunrise);opacity:.2;bottom:20%;left:15%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- 01 Project Brief -->
+    <div class="cs-sec">
+      <div class="sep"></div><div style="height:var(--pad)"></div>
+      <div class="cs-sec-hd">
+        <span class="cs-sec-num">01</span>
+        <div>
+          <p class="cs-sec-eye">Project Brief</p>
+          <h3 class="cs-sec-title">Why I Built Solform</h3>
+          <p class="cs-sec-desc">Solform is a spec work portfolio project — a fictional fitness and wellness brand built from scratch to demonstrate end-to-end social media marketing capabilities. Every element: name, identity, strategy, calendar, captions, and manifesto was developed as a real client brief would be.</p>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="rv"><span class="ipill ip-sf">Objective</span><p style="font-size:14px;line-height:1.78;color:var(--ink2)">Define a distinctive, ownable space in the fitness market with a brand strategy built around community over performance.</p></div>
+        <div class="rv d1"><span class="ipill ip-sw">Deliverables</span><p style="font-size:14px;line-height:1.78;color:var(--ink2)">Brand identity, 5-pillar content strategy, 30-day editorial calendar, 6 sample captions, and a brand manifesto.</p></div>
+        <div class="rv d2"><span class="ipill ip-sr">Approach</span><p style="font-size:14px;line-height:1.78;color:var(--ink2)">Built as I would for a real client — rooted in audience insight, platform thinking, and long-term brand storytelling.</p></div>
+      </div>
+    </div>
+
+    <!-- 02 Brand Identity -->
+    <div class="cs-sec">
+      <div class="sep"></div><div style="height:var(--pad)"></div>
+      <div class="cs-sec-hd">
+        <span class="cs-sec-num">02</span>
+        <div>
+          <p class="cs-sec-eye">Brand Identity</p>
+          <h3 class="cs-sec-title">Colour, Type &amp; Voice</h3>
+          <p class="cs-sec-desc">The Solform palette draws from nature and warmth — forest green for vitality and growth, sunrise orange for energy, sandy warm tones for approachability. Bark anchors everything with groundedness.</p>
+        </div>
+      </div>
+      <div class="g-id rv">
+        <!-- Colour palette from PDF -->
+        <div>
+          <p style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px">Colour Palette</p>
+          <div class="swatches">
+            <div class="swatch-row"><div class="sw" style="background:#1D9E75"></div><div><div class="sw-name">Forest</div><div class="sw-hex">#1D9E75</div></div></div>
+            <div class="swatch-row"><div class="sw" style="background:#9FE1CB"></div><div><div class="sw-name">Sage</div><div class="sw-hex">#9FE1CB</div></div></div>
+            <div class="swatch-row"><div class="sw" style="background:#EF9F27"></div><div><div class="sw-name">Sunrise</div><div class="sw-hex">#EF9F27</div></div></div>
+            <div class="swatch-row"><div class="sw" style="background:#FAC775"></div><div><div class="sw-name">Warm Sand</div><div class="sw-hex">#FAC775</div></div></div>
+            <div class="swatch-row"><div class="sw" style="background:#F1EFE8;border:1px solid var(--parch)"></div><div><div class="sw-name">Linen</div><div class="sw-hex">#F1EFE8</div></div></div>
+            <div class="swatch-row"><div class="sw" style="background:#2C2C2A"></div><div><div class="sw-name">Bark</div><div class="sw-hex">#2C2C2A</div></div></div>
+          </div>
+        </div>
+        <!-- Typography -->
+        <div>
+          <p style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px">Typography</p>
+          <div class="type-sample">
+            <div class="type-lbl">Display — Playfair Display</div>
+            <div style="font-family:var(--disp);font-size:44px;font-weight:900;color:var(--sf-forest);line-height:1">Move Well.</div>
+          </div>
+          <div class="type-sample">
+            <div class="type-lbl">Serif — Cormorant Garamond</div>
+            <div style="font-family:var(--serif);font-size:26px;font-style:italic;color:var(--ink2)">"Real people, real movement."</div>
+          </div>
+          <div class="type-sample">
+            <div class="type-lbl">Body — DM Sans</div>
+            <div style="font-size:14px;line-height:1.72;color:var(--ink2)">Warm, honest copy that speaks to humans — never preachy, never performative.</div>
+          </div>
+        </div>
+        <!-- Voice -->
+        <div>
+          <p style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px">Brand Voice</p>
+          <div class="vb" style="background:rgba(29,158,117,.09);border-color:var(--sf-forest)"><span class="vb-title" style="color:var(--sf-forest)">Warm, not saccharine</span><span class="vb-text" style="color:var(--ink2)">Like a friend cheering you on — never preachy.</span></div>
+          <div class="vb" style="background:rgba(239,159,39,.09);border-color:var(--sf-sunrise)"><span class="vb-title" style="color:#c07a00">Honest, not harsh</span><span class="vb-text" style="color:var(--ink2)">Acknowledges hard days without toxic positivity.</span></div>
+          <div class="vb" style="background:rgba(159,225,203,.2);border-color:var(--sf-sage)"><span class="vb-title" style="color:#0d7a5a">Inclusive, not watered-down</span><span class="vb-text" style="color:var(--ink2)">Every body, every pace, every starting point.</span></div>
+          <div class="vb" style="background:rgba(44,44,42,.06);border-color:var(--sf-bark)"><span class="vb-title" style="color:var(--sf-bark)">Motivating, not pressuring</span><span class="vb-text" style="color:var(--ink2)">Inspires through possibility, not fear or guilt.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 Content Strategy — 5 pillars from PDF -->
+    <div class="cs-sec">
+      <div class="sep"></div><div style="height:var(--pad)"></div>
+      <div class="cs-sec-hd">
+        <span class="cs-sec-num">03</span>
+        <div>
+          <p class="cs-sec-eye">Content Strategy</p>
+          <h3 class="cs-sec-title">The 5 Content Pillars</h3>
+          <p class="cs-sec-desc">Every post maps to one of five strategic pillars — ensuring the feed is balanced, intentional, and serves both community and conversion goals.</p>
+        </div>
+      </div>
+      <div class="pillars rv">
+        <!-- Pillar 1: Move with us 30% -->
+        <div class="pillar psf1">
+          <div class="pillar-svg">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:48px;height:48px">
+              <circle cx="24" cy="12" r="5" fill="#1D9E75" opacity=".9"/>
+              <path d="M16 22c0-4.4 3.6-8 8-8s8 3.6 8 8v6l4 10H12l4-10v-6z" fill="#1D9E75" opacity=".6"/>
+              <path d="M20 28l-6 6M28 28l6 6" stroke="#1D9E75" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="pillar-pct" style="color:var(--sf-forest)">30%</span>
+          <h4 class="pillar-name">Move with us</h4>
+          <p class="pillar-desc">Workout content framed as invitation, not performance. The goal is 'I can do that' — not 'I could never.'</p>
+        </div>
+        <!-- Pillar 2: Real people 25% -->
+        <div class="pillar psf2">
+          <div class="pillar-svg">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:48px;height:48px">
+              <circle cx="18" cy="14" r="5" fill="#EF9F27" opacity=".8"/>
+              <circle cx="30" cy="14" r="5" fill="#EF9F27" opacity=".5"/>
+              <path d="M8 36c0-5.5 4.5-10 10-10h4c5.5 0 10 4.5 10 10" stroke="#EF9F27" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M32 24c4 0 8 3.6 8 8" stroke="#EF9F27" stroke-width="2" stroke-linecap="round" fill="none" opacity=".5"/>
+            </svg>
+          </div>
+          <span class="pillar-pct" style="color:#c07a00">25%</span>
+          <h4 class="pillar-name">Real people, real stories</h4>
+          <p class="pillar-desc">Community spotlights and member journeys. Diverse bodies, honest experiences, no transformation theatre.</p>
+        </div>
+        <!-- Pillar 3: Mindset & education 20% -->
+        <div class="pillar psf3">
+          <div class="pillar-svg">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:48px;height:48px">
+              <path d="M24 8c-7.7 0-14 5.8-14 13 0 5 2.8 9.3 7 11.5V36h14v-3.5c4.2-2.2 7-6.5 7-11.5 0-7.2-6.3-13-14-13z" fill="#9FE1CB" opacity=".6"/>
+              <path d="M20 40h8M22 36v4M26 36v4" stroke="#0d7a5a" stroke-width="2" stroke-linecap="round"/>
+              <path d="M19 21l3 3 7-7" stroke="#0d7a5a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="pillar-pct" style="color:#0d7a5a">20%</span>
+          <h4 class="pillar-name">Mindset &amp; wellness education</h4>
+          <p class="pillar-desc">Short, myth-busting content on rest, recovery, and the science of sustainable movement.</p>
+        </div>
+        <!-- Pillar 4: Community moments 15% -->
+        <div class="pillar psf4">
+          <div class="pillar-svg">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:48px;height:48px">
+              <rect x="8" y="8" width="14" height="14" rx="3" fill="#FAC775" opacity=".7"/>
+              <rect x="26" y="8" width="14" height="14" rx="3" fill="#FAC775" opacity=".5"/>
+              <rect x="8" y="26" width="14" height="14" rx="3" fill="#FAC775" opacity=".5"/>
+              <rect x="26" y="26" width="14" height="14" rx="3" fill="#EF9F27" opacity=".7"/>
+              <path d="M33 30l2 2 4-4" stroke="#a06a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="pillar-pct" style="color:#a06a00">15%</span>
+          <h4 class="pillar-name">Community moments</h4>
+          <p class="pillar-desc">BTS, challenges, and celebration posts. Builds the feeling that Solform is a place, not just a feed.</p>
+        </div>
+        <!-- Pillar 5: Brand voice 10% -->
+        <div class="pillar psf5">
+          <div class="pillar-svg">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:48px;height:48px">
+              <path d="M10 16h28M10 24h20M10 32h24" stroke="#2C2C2A" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+              <circle cx="38" cy="32" r="6" fill="#2C2C2A" opacity=".15"/>
+              <path d="M36 32l1.5 1.5 3-3" stroke="#2C2C2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="pillar-pct" style="color:var(--sf-bark)">10%</span>
+          <h4 class="pillar-name">Brand voice &amp; values</h4>
+          <p class="pillar-desc">Opinion pieces and anti-hustle takes. Attracts the right audience and repels the wrong fit.</p>
+        </div>
+      </div>
+
+      <!-- Platform split -->
+      <div class="g2" style="margin-top:48px">
+        <div style="background:rgba(29,158,117,.07);border:1px solid rgba(29,158,117,.2);border-radius:6px;padding:28px" class="rv">
+          <div style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sf-forest);margin-bottom:14px">Instagram</div>
+          <p style="font-size:14px;line-height:1.7;color:var(--ink2)">Aesthetic feed cohesion · longer captions · saves and shares · community DMs · Story polls</p>
+        </div>
+        <div style="background:rgba(44,44,42,.05);border:1px solid rgba(44,44,42,.15);border-radius:6px;padding:28px" class="rv d1">
+          <div style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sf-bark);margin-bottom:14px">TikTok</div>
+          <p style="font-size:14px;line-height:1.7;color:var(--ink2)">Raw, lo-fi energy · trending audio · fast hooks · comment engagement · duets and stitches</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 Content Calendar — from PDF -->
+    <div class="cs-sec">
+      <div class="sep"></div><div style="height:var(--pad)"></div>
+      <div class="cs-sec-hd">
+        <span class="cs-sec-num">04</span>
+        <div>
+          <p class="cs-sec-eye">30-Day Editorial Calendar</p>
+          <h3 class="cs-sec-title">Month 1 — Launch &amp; Community Building</h3>
+          <p class="cs-sec-desc">Five posts per week, each mapped to a pillar and platform. The month arc moves from brand introduction → trust building → challenge launch → community celebration.</p>
+        </div>
+      </div>
+      <!-- Week 1 -->
+      <p style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px" class="rv">Week 1 — Launch</p>
+      <div class="cal rv">
+        <div class="cal-hd">Mon</div><div class="cal-hd">Tue</div><div class="cal-hd">Wed</div><div class="cal-hd">Thu</div><div class="cal-hd">Fri</div><div class="cal-hd">Sat</div><div class="cal-hd">Sun</div>
+        <div class="cal-cell"><div class="cal-day">D1</div><div class="cp cp-b">Values · Brand launch: 'We don't do before-and-afters'</div></div>
+        <div class="cal-cell"><div class="cal-day">D2</div><div class="cp cp-v">Move · 5-min morning stretch in pyjamas</div></div>
+        <div class="cal-cell"><div class="cal-day">D3</div><div class="cp cp-r">Stories · Meet Amara — why she kept quitting the gym</div></div>
+        <div class="cal-cell"><div class="cal-day">D4</div><div class="cp cp-e">Education · Why consistency beats intensity</div></div>
+        <div class="cal-cell"><div class="cal-day">D5</div><div class="cp cp-c">Community · 'What stopped you working out?' — poll</div></div>
+        <div class="cal-cell cal-empty"><div class="cal-day" style="opacity:.3">—</div></div>
+        <div class="cal-cell cal-empty"><div class="cal-day" style="opacity:.3">—</div></div>
+      </div>
+      <!-- Week 2 -->
+      <p style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin:28px 0 14px" class="rv">Week 2 — Build Trust</p>
+      <div class="cal rv">
+        <div class="cal-hd">Mon</div><div class="cal-hd">Tue</div><div class="cal-hd">Wed</div><div class="cal-hd">Thu</div><div class="cal-hd">Fri</div><div class="cal-hd">Sat</div><div class="cal-hd">Sun</div>
+        <div class="cal-cell"><div class="cal-day">D8</div><div class="cp cp-v">Move · 10-min low-impact full body workout</div></div>
+        <div class="cal-cell"><div class="cal-day">D9</div><div class="cp cp-e">Education · Rest days aren't optional — muscle science</div></div>
+        <div class="cal-cell"><div class="cal-day">D10</div><div class="cp cp-r">Stories · Meet Tariq — back to movement post-injury</div></div>
+        <div class="cal-cell"><div class="cal-day">D11</div><div class="cp cp-v">Move · 3 moves to release shoulder tension at a desk</div></div>
+        <div class="cal-cell"><div class="cal-day">D12</div><div class="cp cp-b">Values · 'Fitness culture taught us to earn our rest'</div></div>
+        <div class="cal-cell cal-empty"><div class="cal-day" style="opacity:.3">—</div></div>
+        <div class="cal-cell cal-empty"><div class="cal-day" style="opacity:.3">—</div></div>
+      </div>
+      <!-- Week 3 -->
+      <p style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin:28px 0 14px" class="rv">Week 3 — Challenge Launch</p>
+      <div class="cal rv">
+        <div class="cal-hd">Mon</div><div class="cal-hd">Tue</div><div class="cal-hd">Wed</div><div class="cal-hd">Thu</div><div class="cal-hd">Fri</div><div class="cal-hd">Sat</div><div class="cal-hd">Sun</div>
+        <div class="cal-cell"><div class="cal-day">D15</div><div class="cp cp-c">Community · 21-day challenge announcement</div></div>
+        <div class="cal-cell"><div class="cal-day">D16</div><div class="cp cp-v">Move · Challenge Day 1 — '15 mins, that's all'</div></div>
+        <div class="cal-cell"><div class="cal-day">D17</div><div class="cp cp-e">Education · The 21-day habit myth — evidence-based</div></div>
+        <div class="cal-cell"><div class="cal-day">D18</div><div class="cp cp-r">Stories · 'Why I almost didn't sign up'</div></div>
+        <div class="cal-cell"><div class="cal-day">D19</div><div class="cp cp-c">Community · Challenge Day 5 check-in</div></div>
+        <div class="cal-cell cal-empty"><div class="cal-day" style="opacity:.3">—</div></div>
+        <div class="cal-cell cal-empty"><div class="cal-day" style="opacity:.3">—</div></div>
+      </div>
+      <!-- Week 4 -->
+      <p style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin:28px 0 14px" class="rv">Week 4 — Celebrate</p>
+      <div class="cal rv">
+        <div class="cal-hd">Mon</div><div class="cal-hd">Tue</div><div class="cal-hd">Wed</div><div class="cal-hd">Thu</div><div class="cal-hd">Fri</div><div class="cal-hd">Sat</div><div class="cal-hd">Sun</div>
+        <div class="cal-cell"><div class="cal-day">D22</div><div class="cp cp-v">Move · Harder version of Day 1 — 'notice the difference?'</div></div>
+        <div class="cal-cell"><div class="cal-day">D23</div><div class="cp cp-b">Values · 'We measure success differently here'</div></div>
+        <div class="cal-cell"><div class="cal-day">D24</div><div class="cp cp-r">Stories · Community mid-point check-in</div></div>
+        <div class="cal-cell"><div class="cal-day">D25</div><div class="cp cp-e">Education · What 2 weeks of movement does to sleep &amp; mood</div></div>
+        <div class="cal-cell"><div class="cal-day">D26</div><div class="cp cp-c">Community · Month 1 BTS recap</div></div>
+        <div class="cal-cell cal-empty"><div class="cal-day" style="opacity:.3">—</div></div>
+        <div class="cal-cell cal-empty"><div class="cal-day" style="opacity:.3">—</div></div>
+      </div>
+
+      <!-- Calendar legend -->
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:20px" class="rv">
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:12px;height:12px;border-radius:2px;background:rgba(29,158,117,.3)"></div><span style="font-size:11px;color:var(--ink3)">Move with us</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:12px;height:12px;border-radius:2px;background:rgba(239,159,39,.3)"></div><span style="font-size:11px;color:var(--ink3)">Real stories</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:12px;height:12px;border-radius:2px;background:rgba(159,225,203,.5)"></div><span style="font-size:11px;color:var(--ink3)">Education</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:12px;height:12px;border-radius:2px;background:rgba(250,199,117,.5)"></div><span style="font-size:11px;color:var(--ink3)">Community</span></div>
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:12px;height:12px;border-radius:2px;background:rgba(44,44,42,.15)"></div><span style="font-size:11px;color:var(--ink3)">Brand values</span></div>
+      </div>
+    </div>
+
+    <!-- 05 Sample Captions -->
+    <div class="cs-sec">
+      <div class="sep"></div><div style="height:var(--pad)"></div>
+      <div class="cs-sec-hd">
+        <span class="cs-sec-num">05</span>
+        <div>
+          <p class="cs-sec-eye">Sample Captions</p>
+          <h3 class="cs-sec-title">Six Posts. One Brand Voice.</h3>
+          <p class="cs-sec-desc">Each caption is written to a different pillar, platform, and format — demonstrating range while staying true to Solform's warm, honest, community-driven voice.</p>
+        </div>
+      </div>
+      <div class="caption-cards rv">
+        <div class="caption-card" style="border-left:3px solid var(--sf-forest)">
+          <span class="caption-tag" style="color:var(--sf-forest)">Move with us · Reel · IG + TikTok</span>
+          <div class="caption-title">5-Minute Morning Stretch</div>
+          <p class="caption-body">Nobody woke up this morning feeling like a fitness model.<br>But you opened this app anyway. That's the whole thing.<br><br>Here's a 5-minute stretch to ease you in — no mat, no equipment, no performance required. Just you, the floor, and a little grace for wherever you're starting from today.<br><br>Save this for tomorrow morning. Or right now.</p>
+          <p class="caption-note">Warm opener removes barriers immediately. Soft CTA that doesn't pressure.</p>
+        </div>
+        <div class="caption-card" style="border-left:3px solid var(--sf-sunrise)">
+          <span class="caption-tag" style="color:#c07a00">Real stories · Community spotlight · Instagram</span>
+          <div class="caption-title">Meet Tariq</div>
+          <p class="caption-body">Tariq didn't come to Solform to lose weight.<br>He came because six months after knee surgery, he'd forgotten what it felt like to trust his body.<br><br>'I just wanted to feel like myself again,' he told us. 'Not before the injury. Just... myself. Present.'<br><br>He's been showing up every Tuesday and Thursday for three months. Some days he does half the workout and calls it enough. That's not failure. That's wisdom.</p>
+          <p class="caption-note">Specific details create authenticity. Ends with community warmth, not a product push.</p>
+        </div>
+        <div class="caption-card" style="border-left:3px solid var(--sf-sage)">
+          <span class="caption-tag" style="color:#0d7a5a">Education · Carousel intro · Instagram</span>
+          <div class="caption-title">Rest Days Are Part of the Work</div>
+          <p class="caption-body">Rest days are not a reward for working hard enough.<br>They're part of the work.<br><br>Muscle doesn't grow during a workout — it grows during recovery. Sleep, rest days, and gentle movement aren't the lazy option. They're the science.<br><br>Swipe to see exactly what your body is doing on your 'off' days.<br>Save this next time someone tells you you're slacking.</p>
+          <p class="caption-note">Leads with a reframe. Science-backed. Ends with a saveable prompt.</p>
+        </div>
+        <div class="caption-card" style="border-left:3px solid var(--sf-sand)">
+          <span class="caption-tag" style="color:#a06a00">Community · Challenge post · IG + TikTok</span>
+          <div class="caption-title">The 21-Day Challenge</div>
+          <p class="caption-body">The Solform 21-Day Challenge starts Monday.<br><br>Here's what it is: 15 minutes of intentional movement, every day, for 21 days.<br><br>Here's what it's not: a weight loss challenge. A before-and-after experiment. A test of your willpower or your worth.<br><br>Comment 'I'm in' and we'll send you the details. No catch. No fee. Just community.</p>
+          <p class="caption-note">Addresses objections upfront. Sells community over the programme. Clear, low-friction CTA.</p>
+        </div>
+        <div class="caption-card" style="border-left:3px solid var(--sf-bark)">
+          <span class="caption-tag" style="color:var(--sf-bark)">Brand values · Opinion · TikTok + Reels</span>
+          <div class="caption-title">We Don't Do Before-and-Afters</div>
+          <p class="caption-body">We don't do before-and-afters at Solform.<br><br>Not because we're scared of progress. But because the 'before' in those photos is always a person who deserved care and community just as much as the 'after.'<br><br>Your starting point is not your lowest point. It's just your starting point.<br><br>If that's what you're looking for, you're in the right place.</p>
+          <p class="caption-note">Clear brand stance. Attracts the right audience and repels the wrong fit.</p>
+        </div>
+        <div class="caption-card" style="border-left:3px solid var(--sf-forest)">
+          <span class="caption-tag" style="color:var(--sf-forest)">Real stories · Humour-led · TikTok</span>
+          <div class="caption-title">Excuses I've Used to Not Work Out</div>
+          <p class="caption-body">Things I have personally used as an excuse to not work out:<br>— it's raining<br>— I already showered<br>— Mercury is in retrograde<br>— I'll start properly on Monday<br>— I had a big lunch in 2019<br><br>Here's the truth: the workout you do in socks on a Tuesday with zero motivation still counts. Still builds the habit. Still shows up for you.<br><br>15 minutes. Come as you are.</p>
+          <p class="caption-note">Humour drives TikTok relatability. List format invites comments. Warm pivot to CTA.</p>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- 06 Visual Showcase -->
+    <div class="cs-sec">
+      <div class="sep"></div><div style="height:var(--pad)"></div>
+      <div class="cs-sec-hd">
+        <span class="cs-sec-num">06</span>
+        <div>
+          <p class="cs-sec-eye">Visual Work</p>
+          <h3 class="cs-sec-title">Content &amp; Design Showcase</h3>
+          <p class="cs-sec-desc">Carousels, social posts, wellness posters, and daily reminder graphics — all crafted within the Solform brand system.</p>
+        </div>
+      </div>
+      <div class="showcase rv">
+        <div class="sh-item"><img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/Carousel1.jpeg" alt="Carousel 1"><div class="sh-overlay">Carousel · Slide 1</div></div>
+        <div class="sh-item"><img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/carousel2%20-%20Copy.jpeg" alt="Carousel 2"><div class="sh-overlay">Carousel · Slide 2</div></div>
+        <div class="sh-item"><img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/carousel%203.jpeg" alt="Carousel 3"><div class="sh-overlay">Carousel · Slide 3</div></div>
+        <div class="sh-item"><img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/carousel4%20-%20Copy.jpeg" alt="Carousel 4"><div class="sh-overlay">Carousel · Slide 4</div></div>
+        <div class="sh-item"><img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/carousel%205.jpeg" alt="Carousel 5"><div class="sh-overlay">Carousel · Slide 5</div></div>
+        <div class="sh-item"><img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/SOLFORM%20DAILY%20CHECKLIST.jpeg" alt="Daily Checklist"><div class="sh-overlay">Daily Checklist</div></div>
+      </div>
+      <div class="showcase rv" style="margin-top:14px;grid-template-columns:repeat(3,1fr)">
+        <div class="sh-item"><img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/Solform%20daily%20reminder.jpeg" alt="Daily Reminder"><div class="sh-overlay">Daily Reminder Post</div></div>
+        <div class="sh-item"><img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/HEADPHONES%20SHOWCASE%20-%20Copy.jpeg" alt="Headphones"><div class="sh-overlay">Product Showcase</div></div>
+        <div class="sh-item"><img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/JOYRIDE%20SHOWCASE.jpeg" alt="Joyride"><div class="sh-overlay">Joyride Showcase</div></div>
+      </div>
+      <div style="margin-top:32px;text-align:center">
+        <a href="solform-article.html" style="display:inline-block;background:var(--sf-forest);color:white;padding:14px 32px;border-radius:4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;text-decoration:none;cursor:pointer">Read SEO Article ↗</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CASE STUDY 02 — MAESTROVILLE
+═══════════════════════════════════════════ -->
+<section id="maestroville" style="background:#0f1240;color:var(--cream)">
+
+  <!-- Cover with real Maestroville logo -->
+  <div class="cs-cover">
+    <div class="cs-left" style="background:#0f1240">
+      <span class="cs-eyebrow" style="color:var(--mv-orange)">Case Study 02 · Real Client</span>
+      <h2 class="cs-name rv" style="color:var(--cream)">Maestro<br><em style="color:var(--mv-orange);font-style:italic">ville</em></h2>
+      <p class="cs-tagline rv d1" style="color:rgba(247,243,238,.62)">"Where luxury meets community. Nairobi's premium address for those who have arrived."</p>
+      <div class="cs-meta rv d2">
+        <div><div class="cs-meta-lbl">Sector</div><div class="cs-meta-val">Luxury Real Estate</div></div>
+        <div><div class="cs-meta-lbl">Deliverables</div><div class="cs-meta-val">Strategy · Copy · Social</div></div>
+        <div><div class="cs-meta-lbl">Type</div><div class="cs-meta-val">Real Client · Nairobi</div></div>
+      </div>
+    </div>
+    <!-- Real logo panel -->
+    <div class="cs-right" style="background:linear-gradient(135deg,#12166e,#0a0d40);display:flex;align-items:center;justify-content:center;padding:40px">
+      <div style="text-align:center;max-width:380px">
+        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663475312849/LInAXKdvfusLDCPq.png" alt="Maestroville Estates Logo" style="width:100%;max-width:340px;height:auto;object-fit:contain;filter:drop-shadow(0 8px 32px rgba(243,128,34,.25))">
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- 01 Brand Overview -->
+    <div class="cs-sec">
+      <div class="sep-d"></div><div style="height:var(--pad)"></div>
+      <div class="cs-sec-hd">
+        <span class="cs-sec-num cs-sec-num-d">01</span>
+        <div>
+          <p class="cs-sec-eye cs-sec-eye-d">Brand Overview</p>
+          <h3 class="cs-sec-title" style="color:var(--cream)">What is Maestroville?</h3>
+          <p class="cs-sec-desc cs-sec-desc-d">I create compelling graphic visuals and captivating videos that showcase Maestroville's luxury properties and market insights. Every piece is designed to inspire confidence and elevate their brand presence in Nairobi's premium real estate market.</p>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="rv"><span class="ipill ip-m">Target Audience</span><p style="font-size:14px;line-height:1.78;color:rgba(247,243,238,.62)">High-net-worth professionals, 35–55. Diaspora investors. Corporate executives seeking premium Nairobi addresses.</p></div>
+        <div class="rv d1"><span class="ipill ip-mb">Brand Personality</span><p style="font-size:14px;line-height:1.78;color:rgba(247,243,238,.62)">Authoritative, aspirational, trustworthy. Quiet confidence — luxury that doesn't shout, it simply is.</p></div>
+        <div class="rv d2"><span class="ipill ip-m">Platforms</span><p style="font-size:14px;line-height:1.78;color:rgba(247,243,238,.62)">Instagram, Facebook, LinkedIn. WhatsApp for client communication. Email campaigns for investor briefings.</p></div>
+      </div>
+    </div>
+
+    <!-- 02 Brand Identity -->
+    <div class="cs-sec">
+      <div class="sep-d"></div><div style="height:var(--pad)"></div>
+      <div class="cs-sec-hd">
+        <span class="cs-sec-num cs-sec-num-d">02</span>
+        <div>
+          <p class="cs-sec-eye cs-sec-eye-d">Brand Identity</p>
+          <h3 class="cs-sec-title" style="color:var(--cream)">Palette, Voice &amp; Pillars</h3>
+        </div>
+      </div>
+      <div class="g-id rv">
+        <div>
+          <p style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,243,238,.38);margin-bottom:18px">Brand Colours</p>
+          <div class="swatches">
+            <div class="swatch-row"><div class="sw" style="background:#2a2f95"></div><div><div class="sw-name" style="color:var(--cream)">Royal Blue</div><div class="sw-hex-d">#2a2f95</div></div></div>
+            <div class="swatch-row"><div class="sw" style="background:#f38022"></div><div><div class="sw-name" style="color:var(--cream)">Orange</div><div class="sw-hex-d">#f38022</div></div></div>
+            <div class="swatch-row"><div class="sw" style="background:#fff;border:1px solid rgba(255,255,255,.15)"></div><div><div class="sw-name" style="color:var(--cream)">White</div><div class="sw-hex-d">#FFFFFF</div></div></div>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,243,238,.38);margin-bottom:18px">Brand Voice</p>
+          <div class="vb" style="background:rgba(243,128,34,.09);border-color:var(--mv-orange)"><span class="vb-title" style="color:var(--mv-orange)">Authoritative</span><span class="vb-text" style="color:rgba(247,243,238,.6)">Expert market knowledge delivered with confidence. We know Nairobi's property market inside out.</span></div>
+          <div class="vb" style="background:rgba(42,47,149,.1);border-color:#5a60c5"><span class="vb-title" style="color:#8a90ff">Aspirational</span><span class="vb-text" style="color:rgba(247,243,238,.6)">We sell a vision, not just a property. Every listing is a life upgrade worth investing in.</span></div>
+          <div class="vb" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.15)"><span class="vb-title" style="color:var(--cream)">Reassuring</span><span class="vb-text" style="color:rgba(247,243,238,.6)">High-value decisions deserve trust. Every communication builds confidence in the Maestroville name.</span></div>
+        </div>
+        <div>
+          <p style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,243,238,.38);margin-bottom:18px">Content Pillars</p>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="pillar pm1" style="padding:14px 18px;grid-template-columns:1fr"><span class="pillar-icon" style="margin-bottom:6px;display:block"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:24px;height:24px"><defs><linearGradient id="prop-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f38022;stop-opacity:1" /><stop offset="100%" style="stop-color:#2a2f95;stop-opacity:1" /></linearGradient></defs><path d="M24 4l16 8v16c0 8-16 12-16 12s-16-4-16-12V12l16-8z" fill="url(#prop-grad)" opacity="0.9"/><path d="M24 4l16 8v16c0 8-16 12-16 12s-16-4-16-12V12l16-8z" stroke="#f38022" stroke-width="1.5" fill="none"/><circle cx="24" cy="24" r="3" fill="#f38022"/></svg></span><h4 class="pillar-name" style="font-size:14px;margin-bottom:4px">Property Showcase</h4><p class="pillar-desc" style="font-size:11px">Listings, virtual tours, architectural highlights</p></div>
+            <div class="pillar pm2" style="padding:14px 18px"><span class="pillar-icon" style="margin-bottom:6px;display:block"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:24px;height:24px"><defs><linearGradient id="market-grad" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" style="stop-color:#f38022;stop-opacity:0.3" /><stop offset="100%" style="stop-color:#2a2f95;stop-opacity:1" /></linearGradient></defs><rect x="6" y="28" width="4" height="12" fill="url(#market-grad)"/><rect x="14" y="20" width="4" height="20" fill="url(#market-grad)"/><rect x="22" y="12" width="4" height="28" fill="url(#market-grad)"/><rect x="30" y="18" width="4" height="22" fill="url(#market-grad)"/><rect x="38" y="10" width="4" height="30" fill="url(#market-grad)"/><path d="M6 28L14 20L22 12L30 18L38 10" stroke="#f38022" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="28" r="2" fill="#f38022"/><circle cx="14" cy="20" r="2" fill="#f38022"/><circle cx="22" cy="12" r="2" fill="#f38022"/><circle cx="30" cy="18" r="2" fill="#f38022"/><circle cx="38" cy="10" r="2" fill="#f38022"/></svg></span><h4 class="pillar-name" style="font-size:14px;margin-bottom:4px">Market Insights</h4><p class="pillar-desc" style="font-size:11px">Investment guides, Nairobi trends, ROI data</p></div>
+            <div class="pillar pm3" style="padding:14px 18px"><span class="pillar-icon" style="margin-bottom:6px;display:block"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:24px;height:24px"><defs><radialGradient id="stories-grad" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:#f38022;stop-opacity:1" /><stop offset="100%" style="stop-color:#2a2f95;stop-opacity:1" /></radialGradient></defs><circle cx="12" cy="12" r="4" fill="url(#stories-grad)"/><circle cx="36" cy="12" r="4" fill="url(#stories-grad)"/><circle cx="24" cy="28" r="5" fill="url(#stories-grad)"/><path d="M12 16c-2.2 0-4 1.8-4 4v6c0 2.2 1.8 4 4 4h4v-14h-4z" fill="url(#stories-grad)" opacity="0.7"/><path d="M36 16c-2.2 0-4 1.8-4 4v6c0 2.2 1.8 4 4 4h4v-14h-4z" fill="url(#stories-grad)" opacity="0.7"/><path d="M24 33c-3 0-5 2-5 4v4h10v-4c0-2-2-4-5-4z" fill="url(#stories-grad)" opacity="0.7"/></svg></span><h4 class="pillar-name" style="font-size:14px;margin-bottom:4px">Client Stories</h4><p class="pillar-desc" style="font-size:11px">Testimonials, handover moments, community life</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 Visual Showcase -->
+    <div class="cs-sec">
+      <div class="sep-d"></div><div style="height:var(--pad)"></div>
+      <div class="cs-sec-hd">
+        <span class="cs-sec-num cs-sec-num-d">03</span>
+        <div>
+          <p class="cs-sec-eye cs-sec-eye-d">Visual Showcase</p>
+          <h3 class="cs-sec-title" style="color:var(--cream)">Social Content &amp; Graphics</h3>
+          <p class="cs-sec-desc cs-sec-desc-d">Editorial graphics and social content created for the Maestroville brand — tip cards, property showcases, and informational posts.</p>
+        </div>
+      </div>
+      <div class="showcase rv" style="grid-template-columns:repeat(2,1fr)">
+        <div class="sh-item" style="aspect-ratio:auto;min-height:360px">
+          <img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/MAESTROVILLE%20TIP%20OF%20THE%20DAY.jpeg" alt="Maestroville Tip of the Day">
+          <div class="sh-overlay">Tip of the Day · Social Post</div>
+        </div>
+        <div class="sh-item" style="aspect-ratio:auto;min-height:360px">
+          <img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/maestroville_g1_checklist.png" alt="Maestroville G1 Checklist" style="object-fit:contain;background:#fff">
+          <div class="sh-overlay">Property Checklist Graphic</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 Article Sample -->
+    <div class="cs-sec">
+      <div class="sep-d"></div><div style="height:var(--pad)"></div>
+      <div class="cs-sec-hd">
+        <span class="cs-sec-num cs-sec-num-d">04</span>
+        <div>
+          <p class="cs-sec-eye cs-sec-eye-d">Written Content</p>
+          <h3 class="cs-sec-title" style="color:var(--cream)">Article Writing Sample</h3>
+          <p class="cs-sec-desc cs-sec-desc-d">An editorial piece covering Nairobi's property market, investment potential, and the Maestroville lifestyle proposition.</p>
+        </div>
+      </div>
+      <div class="rv" style="max-width:700px">
+        <div class="article-card dark" style="border-left:3px solid var(--mv-orange)">
+          <div class="article-thumb g-m1" style="background:linear-gradient(145deg,#2a2f95,#0f1240);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;font-size:14px;line-height:1.6;color:rgba(247,243,238,.7)">A lot of Kenyan families carry the same quiet dream. You might feel it on the matatu ride home after a long day, or on a weekend when you are walking through a neighbourhood thinking, what would it take to live somewhere like this? It is not greed and it is not empty ambition. It is something far simpler. It is the desire to stop renting your life.</div>
+          <div class="article-body">
+            <span class="article-tag">Real Estate · Nairobi Market</span>
+            <div class="article-title">Maestroville Estates — Article Writing Sample</div>
+            <p class="article-desc">An editorial piece exploring Nairobi's luxury property market, diaspora investment trends, and the Maestroville lifestyle proposition for high-net-worth buyers. Covers market intelligence, investment rationale, and brand storytelling for a premium real estate audience.</p>
+            <a href="maestroville-article.html" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 20px;background:var(--mv-orange);color:var(--ink);border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer">
+              Read Article ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CASE STUDY 03 — COURT CRYSTALS
+═══════════════════════════════════════════ -->
+<section id="court-crystals" style="background:var(--cream)">
+
+  <!-- Cover -->
+  <div class="cs-cover">
+    <div class="cs-left" style="background:var(--cream)">
+      <span class="cs-eyebrow" style="color:var(--cc-navy)">Case Study 03 · Real Client</span>
+      <!-- Small embedded logo -->
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663475312849/lSgvERlDSRBIHiHJ.png" alt="Court Crystals Logo" style="width:64px;height:64px;object-fit:contain;border-radius:8px;background:#F5F4F8;padding:6px">
+        <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cc-navy);opacity:.6">The Court Crystals Netball</span>
+      </div>
+      <h2 class="cs-name rv" style="color:var(--ink)">Court<br><em style="color:var(--cc-navy);font-style:italic">Crystals</em></h2>
+      <p class="cs-tagline rv d1" style="color:var(--ink2)">"We play hard. We shine harder. Nairobi's netball community, elevated."</p>
+      <div class="cs-meta rv d2">
+        <div><div class="cs-meta-lbl">Sector</div><div class="cs-meta-val">Sports &amp; Community</div></div>
+        <div><div class="cs-meta-lbl">Deliverables</div><div class="cs-meta-val">Design · Content · Brand</div></div>
+        <div><div class="cs-meta-lbl">Type</div><div class="cs-meta-val">Real Client · Nairobi</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="container">
+
+    <!-- 01 Club Overview -->
+    <div class="cs-sec">
+      <div class="sep"></div><div style="height:var(--pad)"></div>
+      <div class="cs-sec-hd">
+        <span class="cs-sec-num">01</span>
+        <div>
+          <p class="cs-sec-eye">Club Overview</p>
+          <h3 class="cs-sec-title">Who are Court Crystals?</h3>
+          <p class="cs-sec-desc">Court Crystals is a vibrant Nairobi netball club that competes with heart and dresses with style. As their graphic designer, I built their visual identity and manage their social presence — every match-day graphic, every player spotlight, every announcement.</p>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="rv"><span class="ipill ip-c">Club Audience</span><p style="font-size:14px;line-height:1.78;color:var(--ink2)">Club members, netball fans, local sports community, families, and potential sponsors across Nairobi.</p></div>
+        <div class="rv d1"><span class="ipill ip-cl">My Role</span><p style="font-size:14px;line-height:1.78;color:var(--ink2)">Graphic Designer. I create all visual assets — from club identity to every match-day post.</p></div>
+        <div class="rv d2"><span class="ipill ip-c">Platforms</span><p style="font-size:14px;line-height:1.78;color:var(--ink2)">Instagram and WhatsApp are primary. Facebook for parents and sponsors. TikTok growing for match highlights.</p></div>
+      </div>
+    </div>
+
+    <!-- 02 Content Strategy -->
+    <div class="cs-sec">
+      <div class="sep"></div><div style="height:var(--pad)"></div>
+      <div class="cs-sec-hd">
+        <span class="cs-sec-num">02</span>
+        <div>
+          <p class="cs-sec-eye">Content Strategy</p>
+          <h3 class="cs-sec-title">What We Post</h3>
+          <p class="cs-sec-desc">The Court Crystals content mix balances match results, community celebration, player visibility, and club culture — keeping the community engaged year-round.</p>
+        </div>
+      </div>
+      <div class="pillars" style="grid-template-columns:repeat(4,1fr)">
+        <div class="pillar pc1 rv">
+          <div class="pillar-svg"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:48px;height:48px"><circle cx="24" cy="24" r="16" stroke="#1B2A6B" stroke-width="2.5" opacity=".7"/><path d="M24 8v32M8 24h32" stroke="#1B2A6B" stroke-width="1.5" opacity=".3"/><circle cx="24" cy="24" r="6" fill="#1B2A6B" opacity=".3"/></svg></div>
+          <h4 class="pillar-name" style="color:var(--cc-navy)">Match Day</h4>
+          <p class="pillar-desc">Pre-match hype, live scores, results and highlights. Keeps fans in the loop and builds anticipation.</p>
+        </div>
+        <div class="pillar pc2 rv d1">
+          <div class="pillar-svg"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:48px;height:48px"><path d="M24 8l4 8 9 1.3-6.5 6.3 1.5 9L24 28l-8 4.6 1.5-9L11 17.3l9-1.3z" fill="#3a5abf" opacity=".6"/></svg></div>
+          <h4 class="pillar-name" style="color:#3a5abf">Player Spotlights</h4>
+          <p class="pillar-desc">Player of the Match, bios, training moments. Humanises the team and builds individual followings.</p>
+        </div>
+        <div class="pillar pc3 rv d2">
+          <div class="pillar-svg"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:48px;height:48px"><circle cx="18" cy="16" r="6" fill="#1B2A6B" opacity=".5"/><circle cx="30" cy="16" r="6" fill="#1B2A6B" opacity=".3"/><path d="M6 38c0-6.6 5.4-12 12-12h4c6.6 0 12 5.4 12 12" stroke="#1B2A6B" stroke-width="2" fill="none" opacity=".5"/></svg></div>
+          <h4 class="pillar-name" style="color:var(--cc-navy)">Club Culture</h4>
+          <p class="pillar-desc">Behind-the-scenes, team bonding, training sessions. Celebrates sisterhood and builds community loyalty.</p>
+        </div>
+        <div class="pillar pc4 rv d3">
+          <div class="pillar-svg"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:48px;height:48px"><path d="M8 24l8-8 8 8 8-8 8 8" stroke="#3a5abf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path d="M10 34h28" stroke="#3a5abf" stroke-width="1.5" stroke-linecap="round" opacity=".4"/></svg></div>
+          <h4 class="pillar-name" style="color:#3a5abf">Announcements</h4>
+          <p class="pillar-desc">Fixtures, tournaments, tryouts, sponsor news, and milestones. The official club notice board.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 Design Portfolio -->
+    <div class="cs-sec">
+      <div class="sep"></div><div style="height:var(--pad)"></div>
+      <div class="cs-sec-hd">
+        <span class="cs-sec-num">03</span>
+        <div>
+          <p class="cs-sec-eye">Design Portfolio</p>
+          <h3 class="cs-sec-title">Graphics Designed by Catherine</h3>
+          <p class="cs-sec-desc">All visuals below are designed by Catherine in Canva — match-day covers, Women's Day specials, all within the Court Crystals brand system.</p>
+        </div>
+      </div>
+      <div class="showcase rv" style="grid-template-columns:repeat(2,1fr)">
+        <div class="sh-item" style="aspect-ratio:auto;min-height:400px">
+           <img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/CRYSTALS%20GAME%20DAY%20-%20Copy.jpeg" alt="Game Day">
+          <div class="sh-overlay">Match Day · Game Day Graphic</div>
+        </div>
+        <div class="sh-item" style="aspect-ratio:auto;min-height:400px">
+           <img src="https://raw.githubusercontent.com/CATHERINEKAMAU/Portfolio-Docs/main/CRYSTALS%20WOMENS%20DAY%20-%20Copy.jpeg" alt="Women's Day">
+          <div class="sh-overlay">Women's Day · Special Edition</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SKILLS LAB
+═══════════════════════════════════════════ -->
+<section id="skills">
+  <div class="container">
+    <div class="rv">
+      <h2 class="skills-title">Skills<br><em>Lab.</em></h2>
+      <p class="skills-sub">A full-stack marketing toolkit — strategy, analytics, design, and advertising. Every skill in service of one goal: results.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="rv">
+        <div class="skill-cat-lbl">Content &amp; Strategy</div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-n">Content Strategy</span><span class="skill-lv">Expert</span></div><div class="skill-bar"><div class="sf-bar f-s" data-w="92"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-n">Copywriting</span><span class="skill-lv">Expert</span></div><div class="skill-bar"><div class="sf-bar f-s" data-w="90"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-n">Social Media Management</span><span class="skill-lv">Expert</span></div><div class="skill-bar"><div class="sf-bar f-s" data-w="95"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-n">Email Marketing</span><span class="skill-lv">Advanced</span></div><div class="skill-bar"><div class="sf-bar f-r" data-w="80"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-n">SEO</span><span class="skill-lv">Intermediate</span></div><div class="skill-bar"><div class="sf-bar f-w" data-w="68"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-n">Paid Advertising · Meta</span><span class="skill-lv">Advanced</span></div><div class="skill-bar"><div class="sf-bar f-r" data-w="78"></div></div></div>
+      </div>
+      <div class="rv d1">
+        <div class="skill-cat-lbl">Design &amp; Analytics</div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-n">Graphic Design · Canva</span><span class="skill-lv">Expert</span></div><div class="skill-bar"><div class="sf-bar f-r" data-w="94"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-n">Brand Identity Design</span><span class="skill-lv">Advanced</span></div><div class="skill-bar"><div class="sf-bar f-r" data-w="84"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-n">Data Analytics · Power BI</span><span class="skill-lv">Advanced</span></div><div class="skill-bar"><div class="sf-bar f-s" data-w="82"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-n">Microsoft Excel</span><span class="skill-lv">Advanced</span></div><div class="skill-bar"><div class="sf-bar f-s" data-w="85"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-n">Looker Studio</span><span class="skill-lv">Advanced</span></div><div class="skill-bar"><div class="sf-bar f-s" data-w="78"></div></div></div>
+        <div class="skill-item"><div class="skill-row"><span class="skill-n">Python · Pandas &amp; NumPy</span><span class="skill-lv">Intermediate</span></div><div class="skill-bar"><div class="sf-bar f-w" data-w="62"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Tools with real SVG logos -->
+    <div class="tools-section rv">
+      <p style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)">Tools I Work With</p>
+      <div class="tools-grid">
+        <!-- Canva -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#7D2AE7"/><path d="M50 18C32.3 18 18 32.3 18 50s14.3 32 32 32 32-14.3 32-32S67.7 18 50 18zm13.5 44.5c-1.8 2-4.3 3.1-7 3.1-5.3 0-9-3.8-9-9.6 0-6.4 4.2-12.2 10.4-12.2 2.1 0 3.9.7 5.1 2l.5-1.6h4.2L64 59h-4.3l.1-.6c.1-.8.2-1.6.2-2.4 0-3.8-2-6-5.2-6-4.2 0-6.8 4.1-6.8 9.2 0 4.1 2.1 6.5 5.7 6.5 1.8 0 3.4-.8 4.7-2.4l3.1 2.2z" fill="white"/></svg>
+          </div>
+          <div class="tool-name">Canva</div>
+        </div>
+        <!-- Meta Ads -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#0081FB"/><path d="M18 55c0-8 3.5-17 9-17 3.5 0 5.8 2.5 8.5 7.5 2.2-3.5 4.8-7.5 9-7.5 8.5 0 13.5 11 13.5 20 0 5-2 8-5.5 8-3 0-5-2-7.5-7-2 4-4.2 7-8 7-5.5 0-9-5-9-11zm23-7c-1.5-2.5-3-4-4.5-4-3 0-5 4.5-5 10 0 3 1 5 3 5 1.8 0 3.3-2 4.8-5.5L41 48zm11 0c-1.5-2.5-3-4-4.5-4-1 0-2 .5-3 1.5.8 1.5 1.5 3.3 2 5.5.5 2 .8 4 .8 5.5 0 1-.1 2-.3 3 .8.5 1.5.5 2 .5 2 0 3.5-2 3.5-5 0-3.5-1-7-1.5-7z" fill="white"/></svg>
+          </div>
+          <div class="tool-name">Meta Ads</div>
+        </div>
+        <!-- Google Analytics -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#F9F9F9"/><rect x="22" y="55" width="16" height="28" rx="8" fill="#F9AB00"/><rect x="42" y="35" width="16" height="48" rx="8" fill="#E37400"/><rect x="62" y="15" width="16" height="68" rx="8" fill="#1A73E8"/></svg>
+          </div>
+          <div class="tool-name">Google Analytics</div>
+        </div>
+        <!-- Power BI -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#F2C811"/><path d="M30 70V45h12v25H30zm18-40v40H60V30H48zm18 15v25h12V45H66z" fill="#3D3D3D"/></svg>
+          </div>
+          <div class="tool-name">Power BI</div>
+        </div>
+        <!-- Mailchimp -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#FFE01B"/><path d="M68 47c1-1 2-3 2-5 0-5-5-9-12-9-2 0-4 .5-6 1.5C50 32 47 30 43 30c-7 0-12 5-12 11 0 1 .2 3 .5 4C28 47 25 51 25 56c0 7 8 12 17 12 5 0 10-1.5 13.5-4C57 65 58 66 60 66c4 0 7-3 7-7 0-2-.8-4-2-5 2-1 3.5-3.5 3.5-6 0-1-.2-2-.5-3zM43 32c4 0 7 2.5 7 6.5 0 5-4 9-9 9-4 0-7-2.5-7-6.5 0-5 4-9 9-9zm10 30c-2.5 2-6 3-10 3-8 0-14-4-14-9 0-3 2-5.5 5-7 1.5 3 5 5 9 5 3 0 5.5-1 7.5-3 1.5 1.5 2.5 3.5 2.5 6 0 2-.3 3.5-1 5zm9-7c0 2.8-2 5-4.5 5-1 0-2-.4-2.8-1 .5-1.5.8-3 .8-4.5 0-2.5-.8-5-2.5-7 .8-.3 1.5-.5 2.5-.5 3.5 0 6.5 3.5 6.5 8z" fill="#241C15"/></svg>
+          </div>
+          <div class="tool-name">Mailchimp</div>
+        </div>
+        <!-- Google Ads -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="white"/><path d="M23 67l19-33c3-5 9-7 14-4s7 9 4 14L41 77c-3 5-9 7-14 4s-7-9-4-14z" fill="#FBBC05"/><path d="M59 67l19-33c3-5 9-7 14-4s7 9 4 14L77 77c-3 5-9 7-14 4s-7-9-4-14z" fill="#4285F4"/><circle cx="50" cy="72" r="9" fill="#34A853"/></svg>
+          </div>
+          <div class="tool-name">Google Ads</div>
+        </div>
+
+        <!-- Notion -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="white"/><path d="M28 22h44l-8 10H28V22zM20 30l8-8v60l-8 8V30zM72 32H36v8h36v-8zM72 48H36v8h36v-8zM60 64H36v8h24v-8z" fill="#37352F"/></svg>
+          </div>
+          <div class="tool-name">Notion</div>
+        </div>
+
+        <!-- Figma -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663475312849/nHiUNAUFEXdskiMB.png" alt="Figma" style="width:100%;height:100%;object-fit:contain">
+          </div>
+          <div class="tool-name">Figma</div>
+        </div>
+        <!-- Adobe CC -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663475312849/aMzhSdkIxYvSfikU.png" alt="Adobe" style="width:100%;height:100%;object-fit:contain">
+          </div>
+          <div class="tool-name">Adobe CC</div>
+        </div>
+        <!-- Affinity -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663475312849/WNpwXiiPLJRlIfdU.png" alt="Affinity" style="width:100%;height:100%;object-fit:contain">
+          </div>
+          <div class="tool-name">Affinity</div>
+        </div>
+        <!-- Behance -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663475312849/utRqMdhkkThsGbSF.png" alt="Behance" style="width:100%;height:100%;object-fit:contain">
+          </div>
+          <div class="tool-name">Behance</div>
+        </div>
+        <!-- Framer -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663475312849/YCNUPcKfIQZrgmwJ.png" alt="Framer" style="width:100%;height:100%;object-fit:contain">
+          </div>
+          <div class="tool-name">Framer</div>
+        </div>
+        <!-- Pinterest -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#E60023"/><path d="M50 15C30.7 15 15 30.7 15 50c0 14.8 9.3 27.5 22.5 32.5-.3-2.6-.6-6.6.1-9.5.7-2.5 4.5-19.1 4.5-19.1s-1.1-2.3-1.1-5.7c0-5.3 3.1-9.3 6.9-9.3 3.3 0 4.9 2.5 4.9 5.4 0 3.3-2.1 8.3-3.2 12.9-1 3.8 1.9 7 5.7 7 6.8 0 12-7.2 12-17.5 0-9.1-6.6-15.5-16-15.5-10.9 0-17.3 8.2-17.3 16.6 0 3.3 1.3 6.8 2.8 8.7.3.4.4.7.3 1.1-.3 1.2-1 3.8-1.1 4.3-.2.7-.6.9-1.4.5-5-2.3-8.1-9.7-8.1-15.6 0-12.7 9.2-24.4 26.6-24.4 13.9 0 24.7 9.9 24.7 23.2 0 13.8-8.7 24.9-20.8 24.9-4.1 0-7.9-2.1-9.2-4.6l-2.5 9.3c-.9 3.5-3.3 7.8-4.9 10.4 3.7 1.1 7.6 1.7 11.6 1.7 19.3 0 35-15.7 35-35S69.3 15 50 15z" fill="white"/></svg>
+          </div>
+          <div class="tool-name">Pinterest</div>
+        </div>
+        <!-- LinkedIn -->
+        <div class="tool-card">
+          <div class="tool-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="22" fill="#0A66C2"/><path d="M26 38h14v36H26zm7-4c-4 0-7-3-7-7s3-7 7-7 7 3 7 7-3 7-7 7zm33 4c-7 0-11 4-12 7v-7H40v36h14V57c0-3 1-9 7-9 6 0 6 7 6 9v17h14V57c0-19-9-19-15-19z" fill="white"/></svg>
+          </div>
+          <div class="tool-name">LinkedIn</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════════ -->
+<section id="contact">
+  <div class="contact-bg-word">KATE</div>
+  <div class="container">
+    <div class="contact-grid">
+      <div class="rv">
+        <p class="contact-eye">Let's Connect</p>
+        <h2 class="contact-title">Work<br>With<br><em>Catherine.</em></h2>
+        <p class="contact-bio">Available for freelance projects, full-time roles, and creative collaborations. Based in Nairobi, working with brands across Kenya and beyond.</p>
+        <div class="c-links">
+          <a href="mailto:catherine.kamau381@gmail.com" class="c-link">
+            <span class="c-link-icon"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663475312849/eKljKgGjgnDWMiAl.png" alt="Gmail" style="width:28px;height:28px;object-fit:contain"/></span>
+            <div><div class="c-lbl">Gmail</div><div class="c-val">catherine.kamau381@gmail.com</div></div>
+          </a>
+          <a href="https://wa.me/254701029671" class="c-link" target="_blank" rel="noopener">
+            <span class="c-link-icon"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663475312849/tduTKLmQQbfhtoLY.png" alt="WhatsApp" style="width:28px;height:28px;object-fit:contain"/></span>
+            <div><div class="c-lbl">WhatsApp</div><div class="c-val">+254 701 029 671</div></div>
+          </a>
+          <a href="https://www.linkedin.com/in/catherine-kamau-analyst/" class="c-link" target="_blank" rel="noopener">
+            <span class="c-link-icon"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663475312849/sCHNJuiERFUvpFeY.png" alt="LinkedIn" style="width:28px;height:28px;object-fit:contain"/></span>
+            <div><div class="c-lbl">LinkedIn</div><div class="c-val">Catherine Kamau</div></div>
+          </a>
+          <a href="https://www.instagram.com/erincadance/" class="c-link" target="_blank" rel="noopener">
+            <span class="c-link-icon"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663475312849/cmHAwPuqlOHxEeNf.png" alt="Instagram" style="width:28px;height:28px;object-fit:contain"/></span>
+            <div><div class="c-lbl">Instagram</div><div class="c-val">@erincadance</div></div>
+          </a>
+          </div>
+      </div>
+
+      <div class="rv d2">
+        <!--
+          NETLIFY FORMS: When deployed to Netlify, add the "netlify" attribute to the form tag below.
+          Change: <form name="contact" method="POST" netlify>
+          Submissions will be sent to your email automatically. Zero backend needed.
+        -->
+        <form name="contact" method="POST" action="https://formspree.io/f/xzdkrrdd">
+          <div><label class="fl">Your Name</label><input type="text" name="name" class="fi" placeholder="Jane Mwangi" required></div>
+          <div><label class="fl">Email Address</label><input type="email" name="email" class="fi" placeholder="jane@company.com" required></div>
+          <div><label class="fl">What do you need?</label><input type="text" name="service" class="fi" placeholder="Social media management, brand strategy…"></div>
+          <div><label class="fl">Tell me more</label><textarea name="message" class="fta" placeholder="Give me a brief overview of your project or brand…"></textarea></div>
+          <button type="submit" class="fbtn">Send Message <span>→</span></button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="foot-inner">
+      <div class="foot-logo">Catherine Kamau</div>
+      <div class="foot-copy">© 2026 Catherine Kamau. All rights reserved.</div>
+      <nav class="foot-nav">
+        <a href="#solform">Solform</a>
+        <a href="#maestroville">Maestroville</a>
+        <a href="#court-crystals">Court Crystals</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+
+
+<script>
+/* Scroll reveal */
+const rvObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+
+/* Hero on load */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#hero .rv').forEach((el, i) => {
+    setTimeout(() => el.classList.add('in'), 280 + i * 140);
+  });
+});
+
+/* Skill bars */
+const sfObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.width = e.target.getAttribute('data-w') + '%';
+      sfObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.sf-bar').forEach(el => sfObs.observe(el));
+
+/* Nav scroll */
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => navEl.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+
+/* Mobile nav */
+const hbBtn = document.getElementById('hamburger');
+const mobNav = document.getElementById('mobileNav');
+let navOpen = false;
+hbBtn.addEventListener('click', () => {
+  navOpen = !navOpen;
+  mobNav.classList.toggle('open', navOpen);
+  const s = hbBtn.querySelectorAll('span');
+  s[0].style.transform = navOpen ? 'rotate(45deg) translate(4.5px,4.5px)' : '';
+  s[1].style.opacity   = navOpen ? '0' : '1';
+  s[2].style.transform = navOpen ? 'rotate(-45deg) translate(4.5px,-4.5px)' : '';
+});
+function closeMobile() {
+  navOpen = false;
+  mobNav.classList.remove('open');
+  hbBtn.querySelectorAll('span').forEach(s => { s.style.transform=''; s.style.opacity=''; });
+}
+</script>
+</body>
+</html>

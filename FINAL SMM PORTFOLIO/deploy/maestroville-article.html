@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maestroville Estates Article — Home Is Not Just a Place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mv-blue: #2a2f95;
+      --mv-orange: #f38022;
+      --cream: #F7F3EE;
+      --linen: #EDE8E0;
+      --parch: #E2D9CA;
+      --ink: #1A1510;
+      --ink2: #3D3530;
+      --ink3: #7A6E65;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --disp: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .article-header {
+      background: linear-gradient(135deg, #2a2f95, #1a1f5c);
+      color: white;
+      padding: 80px 40px;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .article-header h1 {
+      font-family: var(--disp);
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .article-header .accent {
+      color: var(--mv-orange);
+    }
+
+    .article-header p {
+      font-size: 16px;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .article-meta {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 20px;
+      font-size: 13px;
+      opacity: 0.85;
+      flex-wrap: wrap;
+    }
+
+    .article-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 40px 80px;
+    }
+
+    .article-content {
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.8;
+      color: var(--ink);
+    }
+
+    .article-content h2 {
+      font-family: var(--disp);
+      font-size: 32px;
+      font-weight: 700;
+      margin-top: 48px;
+      margin-bottom: 24px;
+      color: var(--ink);
+    }
+
+    .article-content h3 {
+      font-family: var(--disp);
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 32px;
+      margin-bottom: 16px;
+      color: var(--ink2);
+    }
+
+    .article-content p {
+      margin-bottom: 20px;
+    }
+
+    .article-content blockquote {
+      border-left: 4px solid var(--mv-orange);
+      padding-left: 24px;
+      font-style: italic;
+      margin: 40px 0;
+      font-size: 22px;
+      color: var(--ink2);
+    }
+
+    .article-content ul, .article-content ol {
+      margin: 20px 0 20px 40px;
+    }
+
+    .article-content li {
+      margin-bottom: 12px;
+    }
+
+    .stats-box {
+      background: rgba(42, 47, 149, 0.06);
+      border-left: 4px solid var(--mv-orange);
+      padding: 24px;
+      margin: 40px 0;
+      border-radius: 4px;
+    }
+
+    .stats-box p {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 40px;
+      padding: 10px 20px;
+      background: var(--mv-orange);
+      color: white;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.3s;
+    }
+
+    .back-button:hover {
+      background: #d96f1a;
+    }
+
+    .cta-section {
+      background: var(--mv-blue);
+      color: white;
+      padding: 40px;
+      border-radius: 4px;
+      margin-top: 60px;
+      text-align: center;
+    }
+
+    .cta-section h3 {
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      margin-bottom: 12px;
+    }
+
+    .cta-contact {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .cta-contact a {
+      color: var(--mv-orange);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .article-header {
+        padding: 60px 24px;
+        margin-bottom: 40px;
+      }
+
+      .article-container {
+        padding: 0 24px 60px;
+      }
+
+      .article-content {
+        font-size: 16px;
+      }
+
+      .article-content h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="article-header">
+  <h1>Home Is Not Just a Place.<br>It Is the Promise You Make to Your <span class="accent">Family.</span></h1>
+  <p>A plain-spoken guide to property ownership in Kenya. What holds most people back, and what actually sets them free.</p>
+  <div class="article-meta">
+    <span>Maestroville Estates</span>
+    <span>•</span>
+    <span>Real Estate & Investment</span>
+    <span>•</span>
+    <span>March 2026</span>
+  </div>
+</div>
+
+<div class="article-container">
+  <a href="index.html#maestroville" class="back-button">← Back to Portfolio</a>
+
+  <div class="article-content">
+    <p><strong>By Catherine Kamau | March 2026 | Maestroville Estates (K) Ltd</strong></p>
+
+    <p>A lot of Kenyan families carry the same quiet dream. You might feel it on the matatu ride home after a long day, or on a weekend when you are walking through a neighbourhood thinking, what would it take to live somewhere like this? It is not greed and it is not empty ambition. It is something far simpler. It is the desire to stop renting your life.</p>
+
+    <p>Not just the physical space, though that matters enormously. The feeling. The feeling of putting a key in a door that belongs to you. Of planting something in a garden and knowing you will be there to watch it grow. Of telling your children: this is ours.</p>
+
+    <p>At Maestroville Estates, we have been in the room when that dream becomes real. We have seen the moment someone signs for their first piece of land, or collects the keys to a home they never quite believed they could afford. We have watched parents go quiet for a moment because the weight of what they have just secured for their family only just lands on them.</p>
+
+    <p>That is why we do this work. And that is who this article is for. The person who has been circling the idea of buying property, wondering if the timing is right, whether they are ready, whether it is even possible for someone in their situation. It is possible. Let us talk about how.</p>
+
+    <h2>Why Most Kenyans Keep Waiting, and What It Actually Costs Them</h2>
+
+    <p>There are very understandable reasons people delay. Money is tight. The market feels unpredictable. There is always something more pressing to sort out first. These are real concerns, not excuses, and nobody here is going to dismiss them.</p>
+
+    <p>But here is something worth sitting with. In Kenya's growth corridors, property does not wait for you to be ready. Land that cost KES 800,000 in Kitengela five years ago is fetching KES 1.8 million today. That is not an exceptional story. It is a fairly common one. And while that land was appreciating, the person who kept waiting was paying rent, month after month, with nothing building in return.</p>
+
+    <p>The longer version of this truth is uncomfortable but important. Waiting has a price tag. It just arrives in small monthly instalments spread over years rather than in a single bill, which makes it very easy to ignore until it is too late.</p>
+
+    <blockquote>"When I finally bought, I cried. Not from happiness. From relief. I just kept thinking about all the years I talked myself out of it." — A Maestroville client</blockquote>
+
+    <p>We are not trying to pressure anyone into anything. Buying property at the wrong time, with the wrong information, is a genuine risk. What we are saying is that the fear of acting too soon is real, but the cost of acting too late is just as real. It is just quieter and slower, so it feels easier to ignore.</p>
+
+    <div class="stats-box">
+      <p><strong>67%</strong> of Kenyans say owning property is their top financial goal</p>
+      <p><strong>3x</strong> average land value growth in key Nairobi corridors since 2015</p>
+      <p><strong>1 in 3</strong> first-time buyers wish they had started sooner</p>
+    </div>
+
+    <h2>What Kind of Property Is Right for You?</h2>
+
+    <p>This is one of the first questions we ask every person who contacts us. Not because there is a correct answer that applies to everyone, but because getting it right from the start saves a lot of time, money, and heartache.</p>
+
+    <p><strong>Residential:</strong> If you are a young couple or a family that has spent years renting and is simply done with it, residential property is almost always where the conversation begins. A home you can move into. Somewhere to build a routine, raise children, host the people you love. Our residential properties sit in areas with solid infrastructure: schools, hospitals, reliable roads. Because a home that is hard to live in day to day is not really a home. It is a project.</p>
+
+    <p><strong>Agricultural:</strong> If you are thinking further ahead, or if you have children who are still young and you want to secure something for them before prices climb further, agricultural land tells a different story. Kenya's food economy is not shrinking. Well-located agricultural land can be leased to generate income, developed for agribusiness, or simply held as it appreciates. Some of our clients buy it for a very straightforward reason. They want their name on a piece of this country's earth, and they want to pass that on.</p>
+
+    <p><strong>Both:</strong> More people than you might expect start with one and come back for the other within a few years.</p>
+
+    <p>Neither option is inherently better. What matters is fit, to your income, your timeline, and what you are actually trying to achieve. Our advisors are there to help you figure that out, not to push you toward whatever is easiest to sell.</p>
+
+    <div class="stats-box">
+      <h3 style="font-size: 18px; margin-bottom: 12px;">★ About Our Payment Plans</h3>
+      <p>You do not need the full purchase price upfront. Maestroville works with buyers at different income levels to build flexible payment plans that make ownership realistic rather than theoretical. Give us a call and we can look at what is actually possible for your situation.</p>
+    </div>
+
+    <h2>The Things Nobody Tells You Before You Buy</h2>
+
+    <p>The Kenyan property market has produced some remarkable success stories. It has also, in places, produced costly mistakes. The difference between the two is almost always information. Here is some of what we think every buyer deserves to know before they start looking:</p>
+
+    <ul>
+      <li><strong>Title deeds are non-negotiable.</strong> A good price means nothing if the title is not clean. Disputes, missing documentation, and fraudulent transfers are not hypothetical risks. They happen. At Maestroville, every property goes through proper legal due diligence before it reaches any client. We will tell you clearly what is in order and what is not. If something does not check out, we will not sell it.</li>
+
+      <li><strong>Location is about tomorrow, not just today.</strong> The best investments we have seen were made in areas that did not look impressive at the time. What mattered was the direction things were heading: infrastructure coming, businesses setting up, schools being built nearby. Ask your Maestroville advisor not just where a property is, but where that area is going.</li>
+
+      <li><strong>Know the full cost before you commit.</strong> Stamp duty, legal fees, survey fees, transfer costs. These are all real and they add up. We go through every line of this with every client upfront. There should be no surprises at the finish line of a decision this significant.</li>
+
+      <li><strong>Who you buy through matters as much as what you buy.</strong> The person guiding you should be reachable, honest even when the honest answer is inconvenient, and still present after the paperwork is signed. That is the standard we hold ourselves to at Maestroville.</li>
+    </ul>
+
+    <blockquote>"A home is not built in a day. But the decision to build one changes everything from the moment you make it."</blockquote>
+
+    <h2>The Thing That Actually Moves People Forward</h2>
+
+    <p>Over the years we have spoken with hundreds of buyers. First-timers nervous about getting it wrong. Parents who have been saving quietly for a decade. Diaspora Kenyans who send money home and want it to build something real. Young professionals tired of watching prices climb while they wait for conditions that never quite arrive.</p>
+
+    <p>The thing that moves people from thinking about property to actually owning it is rarely a perfect market or a perfect moment. It is a conversation. A real one, where someone sits down with you and says: here is what you can actually afford right now, here is what that gets you, here is what the process looks like step by step.</p>
+
+    <p>When the unknown becomes knowable, the fear becomes manageable.</p>
+
+    <p>That is the conversation Maestroville is here to have with you. We have seen it happen hundreds of times. Someone walks in uncertain and tentative, and walks out with a plan. Not a vague dream somewhere in the future. A plan.</p>
+
+    <p>Our mission has always been simple: delivering the dream of property ownership everywhere. If you have been thinking about this for a while, maybe it is time to stop thinking alone and start talking to someone who can help.</p>
+
+    <div class="cta-section">
+      <h3>Ready to Find Your Property?</h3>
+      <p>Talk to a Maestroville advisor today. No pressure, no jargon. Just honest guidance.</p>
+      <div class="cta-contact">
+        <a href="tel:+254768663578">📞 +254 768 663 578</a>
+        <a href="/cdn-cgi/l/email-protection#50193e363f103d31352324223f26393c3c35352324312435237e333f7e3b35">✉️ <span class="__cf_email__" data-cfemail="ca83a4aca58aa7abafb9beb8a5bca3a6a6afafb9beabbeafb9e4a9a5e4a1af">[email&#160;protected]</span></a>
+      </div>
+      <p style="margin-top: 20px; font-size: 13px; opacity: 0.9;">Ojijo Road, Westpark Suites, 1st Floor Parklands, Nairobi | <a href="https://www.maestroville.org" tar
